@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimal Leather Wallet</title>
+  <meta name="description" content="수제로 제작한 미니멀 카드지갑. 카드 3장, 얇고 오래 쓰는 가죽 지갑." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLH389L5PG"></script>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --fg: #f5f5f5;
+      --sub: #b5b5b5;
+      --accent: #d6b98c;
+      --card: var(--bg);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15,15,15,0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .nav a {
+      color: var(--sub);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 120px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--sub);
+      font-size: 18px;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .price {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .price span {
+      color: var(--sub);
+      font-size: 14px;
+      margin-left: 8px;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 14px 32px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      transition: all 0.2s ease;
+    }
+
+    .cta:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .product-images {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .product-images img {
+      width: 100%;
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 24px;
+    }
+    
+    #story {
+    padding-top: 5px;   /* 120 → 60 */
+    }
+
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .feature {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 20px;
+    }
+
+    .feature h3 {
+      font-size: 23px; /* 16px; */
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      font-size: 16px; /* 14px; */
+      color: var(--sub);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 64px;
+      }
+      .hero h1 { font-size: 36px; }
+      .features { grid-template-columns: 1fr; }
+    }
+
+    footer .centered-icon i {
+  font-size: 20px;      /* 크기 키우기 (원하면 28~32px도 OK) */
+  color: #ffffff;       /* 흰색 */
+      padding: 10px 5px;
+}
+
+footer .centered-icon a:hover i {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+footer .centered-icon i {
+  transition: all 0.2s ease;
+}
+
+.color-option {
+  margin-bottom: 32px;
+}
+
+.option-label {
+  font-size: 14px;
+  color: var(--sub);
+  margin-bottom: 12px;
+}
+
+.swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch.active {
+  border-color: var(--accent);
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">LEATHER WORKS</div>
+    <nav>
+      <a href="#product">Product</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="product">
+    <div>
+      <h1>Minimal Card Wallet</h1>
+      <p>
+        카드 3장에 집중한 가장 단순한 형태.<br>
+        매일 손에 닿는 물건이기에<br>
+        30년 가죽을 다뤄온 손으로<br>
+        천천히, 정직하게 만들었습니다<br><br>
+        사용하는 사람의 이야기와 흔적을 담아내는<br>
+        화려함 대신 오래 쓰는 가치를 추구합니다.
+      </p>
+      <div class="price">45,000 KRW <span>VAT 포함</span></div>
+      
+      <div class="color-option">
+  <p class="option-label">Color</p>
+  <div class="swatches">
+
+    <button class="swatch"
+      data-front="image/TEST03.png"
+      data-back="image/TEST04.png"
+      aria-label="Natural Brown"
+      style="background:#4a2f1b;"></button>
+
+    <button class="swatch active"
+      data-front="image/TEST01.png"
+      data-back="image/TEST02.png"
+      aria-label="purple"
+      style="background:#bf88d9;"></button>
+  </div>
+</div>
+      <a class="cta" href="#contact">BUY NOW</a>
+    </div>
+
+    <div class="product-images">
+            <img src="image/TEST03.png" alt="카드지갑 앞면" />
+      <img src="image/TEST04.png" alt="카드지갑 뒷면" />
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="features">
+      <div class="feature">
+        <h3>3 Cards Only</h3>
+        <p>불필요한 것을 덜어내고<br> 
+          카드 3장에 맞춰 설계했습니다.<br>
+          매일 들고다니기 부담 없는 크기입니다.
+        </p>
+      </div>
+      <div class="feature">
+        <h3>Vegetable Tanned Leather</h3>
+        <p>사용한 시간만큼 <br> 천천히 깊어지는 가죽을 사용했습니다.<br>
+        함께한 흔적이 그대로 남습니다.</p>
+      </div>
+      <div class="feature">
+        <h3>Handcrafted</h3>
+        <p>30년 동안 가죽을 다뤄온 손으로<br>
+           천천히, 정직하게<br>
+           하나씩 완성합니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <p>© 2026 Leather Works. All rights reserved.</p>
+  <p>Business Number : 000-00-00000</p>
+  <p>Address : 0000 서울특별시 강남구</p>
+  <p>Contact: lkaysoonstudio@gmail.com</p>
+  <p>Owner : 이경남 </p>
+  <div class="centered-icon">
+  <a href="mailto:lkaysoonstudio@gmail.com"><i class="fas fa-envelope"></i></a>
+  <a href="https://www.instagram.com/namhee._.shop/" target="_blank"><i class="fab fa-instagram"></i></a>
+</div>
+</footer>
+
+<script>
+  const swatches = document.querySelectorAll('.swatch');
+  const images = document.querySelectorAll('.product-images img');
+
+  swatches.forEach(swatch => {
+    swatch.addEventListener('click', () => {
+
+      // active 처리
+      swatches.forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+
+      // 이미지 교체
+      images[0].src = swatch.dataset.front;
+      images[1].src = swatch.dataset.back;
+    });
+  });
+</script>
+
+</body>
+</html>
